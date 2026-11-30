@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
-import { Candy } from 'lucide-react'
+import { Snowflake } from 'lucide-react'
+import ChristmasDecorations from '../bakery/ChristmasDecorations'
 import Header from '../bakery/Header'
 import MobileBottomNav from '../bakery/MobileBottomNav'
 import Footer from '../bakery/Footer'
@@ -39,16 +40,17 @@ export default function MainLayout({ children, showFooter = true }: MainLayoutPr
 
   if (isAdminRoute) return <>{children}</>
 
-  return <div className="halloween-storefront flex min-h-screen flex-col bg-bg-canvas">
+  return <div className="christmas-storefront flex min-h-screen flex-col bg-bg-canvas">
     <a href="#main-content" className="skip-link">Bỏ qua đến nội dung chính</a>
+    <ChristmasDecorations />
     <Header />
     <div className="sr-only" aria-live="polite" aria-atomic="true">Đã chuyển đến {location.pathname === '/' ? 'trang chủ' : location.pathname.replace(/\//g, ' ')}</div>
-    <main id="main-content" ref={mainRef} tabIndex={-1} className={`min-w-0 flex-1 outline-none ${location.pathname.startsWith('/products/') ? 'halloween-product' : ''}`}>{children}</main>
+    <main id="main-content" ref={mainRef} tabIndex={-1} className={`min-w-0 flex-1 outline-none ${location.pathname.startsWith('/products/') ? 'christmas-product' : ''}`}>{children}</main>
     {showFooter && <Footer />}
     <MobileBottomNav />
-    {!isAccountEntry && !isOpen && !isCartDrawerOpen && <button type="button" onClick={openChat} aria-label="Mở Leafie" className="halloween-leafie-launcher">
+    {!isAccountEntry && !isOpen && !isCartDrawerOpen && <button type="button" onClick={openChat} aria-label="Mở Leafie" className="christmas-leafie-launcher">
       <img src="/branding/liceria.png" alt="" aria-hidden="true" />
-      <span>Hỏi Leafie nhé?</span><Candy className="size-4" aria-hidden="true" />
+      <span>Hỏi Leafie nhé?</span><Snowflake className="size-4" aria-hidden="true" />
     </button>}
     {hasOpenedLeafie && (
       <Suspense fallback={null}>

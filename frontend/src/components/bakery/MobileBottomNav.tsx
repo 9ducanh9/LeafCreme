@@ -21,7 +21,7 @@ export default function MobileBottomNav() {
       <span className="mobile-bottom-nav-icon"><ShoppingBag size={20} aria-hidden="true" />{cart.itemCount > 0 && <span className="mobile-cart-count">{cart.itemCount > 99 ? '99+' : cart.itemCount}</span>}</span><span>Giỏ hàng</span>
     </button>
     <button type="button" className={`mobile-bottom-nav-item ${isOpen ? 'is-active' : ''}`} onClick={openChat} aria-label="Mở Leafie" aria-haspopup="dialog" aria-expanded={isOpen}>
-      <span className="mobile-bottom-nav-icon mobile-leafie-icon"><img src="/branding/leafie-ghost.png" alt="" aria-hidden="true" width="32" height="32" /></span><span>Leafie</span>
+      <span className="mobile-bottom-nav-icon mobile-leafie-icon"><img src="/branding/leafie-christmas.svg" alt="" aria-hidden="true" width="32" height="32" /></span><span>Leafie</span>
     </button>
   </nav>
 }

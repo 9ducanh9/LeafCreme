@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 const product = {
   sanpham_id: 101, ten: 'Bánh từ API kiểm thử', sku: 'TEST101', loai: 'bien_the',
   gia_co_ban: 246000, mo_ta: 'Mô tả từ API kiểm thử', danh_muc: 'Bánh kem',
-  hinh_anh_url: '/seasonal/halloween-hero.png', dang_hoat_dong: true, ngay_tao: '2026-10-08',
+  hinh_anh_url: '/seasonal/christmas-dark-hero.jpg', dang_hoat_dong: true, ngay_tao: '2026-10-08',
 }
 
 async function mockApi(page: Page, admin = false) {
@@ -37,11 +37,12 @@ test('seasonal storefront preserves API prices, variant stock and cart behavior'
   await mockApi(page)
   await page.goto('/')
   await expect(page.getByRole('region', { name: 'Câu chuyện Leaf Creme' })).toBeVisible()
-  await expect(page.locator('.halloween-hero-image')).toHaveAttribute('src', '/seasonal/halloween-dark-hero.jpg')
+  await expect(page.locator('.christmas-snowfall')).toHaveCount(1)
+  await expect(page.locator('.christmas-hero-image')).toHaveAttribute('src', '/seasonal/christmas-dark-hero.jpg')
   await expect(page.getByText('246.000 ₫', { exact: true })).toBeVisible()
   await page.goto('/products/101')
   await expect(page.getByRole('heading', { name: product.ten, exact: true })).toBeVisible()
-  await expect(page.locator('#main-content')).toHaveClass(/halloween-product/)
+  await expect(page.locator('#main-content')).toHaveClass(/christmas-product/)
   await page.getByRole('radio', { name: /20 cm/ }).check()
   await expect(page.getByText('357.000 ₫', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Thêm vào giỏ hàng', exact: true })).toBeDisabled()
@@ -60,6 +61,7 @@ test('mobile seasonal chat sends to the existing Leafie endpoint without overflo
   const messages = await mockApi(page)
   await page.goto('/')
   await expect(page.getByRole('region', { name: 'Câu chuyện Leaf Creme' })).toBeVisible()
+  await expect(page.locator('.christmas-snowfall')).toBeHidden()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.getByRole('button', { name: 'Mở Leafie', exact: true }).click()
   const dialog = page.getByRole('dialog', { name: 'Leafie', exact: true })
@@ -78,9 +80,10 @@ test('admin uses seasonal accents without storefront banner or Leafie launcher',
   await mockApi(page, true)
   await page.goto('/admin/orders')
   await expect(page.getByRole('heading', { name: 'Đơn hàng', level: 1 })).toBeVisible()
-  await expect(page.locator('.halloween-storefront')).toHaveCount(0)
+  await expect(page.locator('.christmas-storefront')).toHaveCount(0)
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--brand-bg').trim())).toBe('#285744')
   await expect(page.locator('.MuiAppBar-root')).toHaveCSS('background-color', 'rgb(245, 250, 244)')
-  await expect(page.locator('.halloween-hero')).toHaveCount(0)
-  await expect(page.locator('.halloween-leafie-launcher')).toHaveCount(0)
+  await expect(page.locator('.christmas-hero')).toHaveCount(0)
+  await expect(page.locator('.christmas-leafie-launcher')).toHaveCount(0)
+  await expect(page.locator('.christmas-snowfall')).toHaveCount(0)
 })

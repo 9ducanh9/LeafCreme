@@ -20,14 +20,14 @@ export default function GiftBoxStory({ story }: GiftBoxStoryProps) {
   return (
     <div className="border-t border-border pt-6">
       <div className="flex items-center justify-between mb-3">
-        <h2 className="font-heading text-lg font-semibold text-text-primary">
+        <h2 className="font-heading text-lg font-semibold text-fg-strong">
           Câu chuyện
         </h2>
         {hasMore && (
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="flex items-center gap-1 text-xs text-text-secondary hover:text-text-primary transition-default"
+            className="flex items-center gap-1 text-xs text-fg-muted hover:text-fg-strong transition-default"
           >
             {isExpanded ? (
               <>
@@ -43,7 +43,7 @@ export default function GiftBoxStory({ story }: GiftBoxStoryProps) {
           </button>
         )}
       </div>
-      <p className="text-sm text-text-secondary leading-relaxed">
+      <p className="text-sm text-fg-muted leading-relaxed">
         {displayText}
       </p>
     </div>

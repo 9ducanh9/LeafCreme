@@ -15,7 +15,11 @@ export default function GiftBoxListPage() {
   return (
     <Section tone="canvas">
       <Container>
-        <SectionHeader eyebrow="Tặng một điều êm ấm" title="Hộp quà Leaf Creme" description="Những set quà được gói sẵn cho các dịp cần một lời nhắn tinh tế." />
+        <SectionHeader
+          eyebrow="—— Bộ sưu tập Hộp quà · Giáng sinh 2026"
+          title="Hộp quà Leaf Creme"
+          description="Những set quà tinh tế được làm thủ công bằng sự tử tế từ căn bếp Sài Gòn, trao trọn yêu thương trong từng khoảnh khắc gặp gỡ."
+        />
         <GiftBoxFilters onFiltersChange={setFilters} />
         {loading && <ProductGrid columns="four">{Array.from({ length: 8 }, (_, index) => <div key={index} className="space-y-3"><Skeleton className="aspect-product" /><Skeleton className="h-5 w-3/4" /><Skeleton className="h-4 w-full" /></div>)}</ProductGrid>}
         {!loading && error && <Alert variant="danger" title="Không tải được hộp quà">{error}</Alert>}

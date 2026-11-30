@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const seasonalProducts = ['HAL01', 'HAL02', 'HAL03', 'HAL04'].map((sku, index) => ({ sanpham_id: 201 + index, ten: `Bánh Halloween kiểm thử ${index + 1}`, sku, loai: 'bien_the', gia_co_ban: 240000 + index * 10000, danh_muc: 'Bánh kem', mo_ta: 'Bánh mùa lễ hội từ database.', hinh_anh_url: '/seasonal/halloween-velvet-cake.jpg', dang_hoat_dong: true, ngay_tao: '2026-10-28' }))
+const seasonalProducts = ['XMAS01', 'XMAS02', 'XMAS03', 'XMAS04'].map((sku, index) => ({ sanpham_id: 201 + index, ten: `Bánh Giáng sinh kiểm thử ${index + 1}`, sku, loai: 'bien_the', gia_co_ban: 240000 + index * 10000, danh_muc: 'Bánh kem', mo_ta: 'Bánh mùa lễ hội từ database.', hinh_anh_url: '/seasonal/leaf-creme-christmas-gift-box.jpg', dang_hoat_dong: true, ngay_tao: '2026-10-28' }))
 
 for (const width of [360, 390, 430]) {
   test(`mobile storefront at ${width}px keeps navigation and content usable`, async ({ page }) => {
@@ -10,8 +10,8 @@ for (const width of [360, 390, 430]) {
     await page.route(/^http:\/\/(localhost|127\.0\.0\.1):8000\//, async route => {
       const path = new URL(route.request().url()).pathname
       if (path === '/analytics/best-sellers') return route.fulfill({ json: [
-        { product_id: 101, name: 'Bánh kiểm thử', category: 'Bánh kem', base_price: 200000, image_url: '/seasonal/halloween-velvet-cake.jpg' },
-        { product_id: 102, name: 'Mousse kiểm thử', category: 'Mousse', base_price: 220000, image_url: '/seasonal/halloween-amber-mousse.jpg' },
+        { product_id: 101, name: 'Bánh kiểm thử', category: 'Bánh kem', base_price: 200000, image_url: '/seasonal/leaf-creme-christmas-gift-box.jpg' },
+        { product_id: 102, name: 'Mousse kiểm thử', category: 'Mousse', base_price: 220000, image_url: '/seasonal/christmas-dark-hero.jpg' },
       ] })
       if (path === '/products') return route.fulfill({ json: seasonalProducts })
       return route.fulfill({ status: 401, json: { detail: 'Local test' } })
@@ -21,17 +21,17 @@ for (const width of [360, 390, 430]) {
     await expect(nav).toBeVisible()
     await expect(nav.locator('a, button')).toHaveCount(6)
     await expect(page.locator('header')).toBeHidden()
-    await expect(page.locator('.halloween-leafie-launcher')).toBeHidden()
+    await expect(page.locator('.christmas-leafie-launcher')).toBeHidden()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-    const media = await page.locator('.halloween-hero-media').boundingBox()
-    const copy = await page.locator('.halloween-hero-content').boundingBox()
+    const media = await page.locator('.christmas-hero-media').boundingBox()
+    const copy = await page.locator('.christmas-hero-content').boundingBox()
     expect(media).not.toBeNull()
     expect(copy!.y).toBeGreaterThanOrEqual(media!.y + media!.height - 1)
     expect(media!.width / media!.height).toBeCloseTo(16 / 9, 1)
     // Bundled Chromium may lack H.264; the same uncropped layout must work for the poster fallback.
-    expect(await page.locator('.halloween-hero-media').evaluate(el => [...el.querySelectorAll('img, video')].every(media => getComputedStyle(media).objectFit === 'contain'))).toBe(true)
-    for (const id of ['halloween-specials', 'best-sellers']) {
-      const cards = page.locator(`#${id} .halloween-product-card`)
+    expect(await page.locator('.christmas-hero-media').evaluate(el => [...el.querySelectorAll('img, video')].every(media => getComputedStyle(media).objectFit === 'contain'))).toBe(true)
+    for (const id of ['christmas-specials', 'best-sellers']) {
+      const cards = page.locator(`#${id} .christmas-product-card`)
       await expect(cards.first()).toBeVisible()
       const [first, second] = await cards.evaluateAll(elements => elements.slice(0, 2).map(element => { const r = element.getBoundingClientRect(); return { x: r.x, y: r.y, height: r.height } }))
       expect(second.y).toBeGreaterThan(first.y + first.height)
@@ -69,8 +69,8 @@ test('desktop retains its header, overlay banner and multiple product columns', 
   await page.goto('/')
   await expect(page.locator('header')).toBeVisible()
   await expect(page.getByRole('navigation', { name: 'Điều hướng điện thoại' })).toBeHidden()
-  expect(await page.locator('.halloween-hero-media').evaluate(el => getComputedStyle(el).display)).toBe('contents')
-  const cards = page.locator('#halloween-specials .halloween-product-card')
+  expect(await page.locator('.christmas-hero-media').evaluate(el => getComputedStyle(el).display)).toBe('contents')
+  const cards = page.locator('#christmas-specials .christmas-product-card')
   const first = await cards.nth(0).boundingBox()
   const second = await cards.nth(1).boundingBox()
   expect(second!.y).toBeCloseTo(first!.y, 0)
@@ -78,14 +78,14 @@ test('desktop retains its header, overlay banner and multiple product columns', 
 })
 
 
-test('mobile banner retains its poster and content when video cannot load', async ({ page }) => {
+test('mobile Christmas banner loads its image and keeps content and navigation', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.route('**/halloween-cake-commercial.mp4', route => route.abort())
   await page.goto('/')
-  await expect(page.locator('.halloween-hero-video')).toHaveCount(0)
-  await expect(page.locator('.halloween-hero-media img')).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Đêm nay, vị ngọt thức giấc.' })).toBeVisible()
-  await expect(page.locator('.halloween-video-controls')).toHaveCount(0)
+  const image = page.locator('.christmas-hero-media img')
+  await expect(image).toBeVisible()
+  await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
+  await expect(page.getByRole('heading', { name: 'Đêm Giáng sinh, gói trọn vị ngọt ấm.' })).toBeVisible()
+  await expect(page.locator('.christmas-snowfall')).toBeHidden()
   await expect(page.getByRole('navigation', { name: 'Điều hướng điện thoại' })).toBeVisible()
 })

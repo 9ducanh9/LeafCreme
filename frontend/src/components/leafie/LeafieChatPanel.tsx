@@ -189,12 +189,12 @@ export default function LeafieChatPanel({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`halloween-leafie-panel fixed right-0 top-0 h-[100dvh] w-full max-w-[400px] bg-bg-surface z-modal flex flex-col border-l border-border shadow-xl outline-none transition-[transform,visibility] duration-slow sm:right-4 sm:top-4 sm:h-[min(650px,calc(100dvh-32px))] sm:rounded-[8px] sm:border ${
+        className={`christmas-leafie-panel fixed right-0 top-0 h-[100dvh] w-full max-w-[400px] bg-bg-surface z-modal flex flex-col border-l border-border shadow-xl outline-none transition-[transform,visibility] duration-slow sm:right-4 sm:top-4 sm:h-[min(650px,calc(100dvh-32px))] sm:rounded-[8px] sm:border ${
           isOpen ? 'visible translate-x-0' : 'invisible translate-x-full'
         }`}
       >
         {/* Header - Discord style */}
-        <div className="halloween-leafie-header flex-shrink-0 flex items-center justify-between px-4 py-3.5 border-b border-border-subtle bg-bg-surface">
+        <div className="christmas-leafie-header flex-shrink-0 flex items-center justify-between px-4 py-3.5 border-b border-border-subtle bg-bg-surface">
           <div className="flex items-center gap-2.5">
             <div className="size-9 rounded-full bg-brand-subtle overflow-hidden ring-1 ring-brand-border-subtle">
               <img
@@ -205,7 +205,7 @@ export default function LeafieChatPanel({
             </div>
             <div>
               <h3 id={titleId} className="font-semibold text-fg-strong text-[15px]">Leafie</h3>
-              <p className="mt-0.5 text-[11px] text-fg-muted">Một chút phép màu từ căn bếp</p>
+              <p className="mt-0.5 text-[11px] text-fg-muted">Một chút ấm áp từ căn bếp mùa đông</p>
             </div>
           </div>
           <div className="flex items-center gap-1">

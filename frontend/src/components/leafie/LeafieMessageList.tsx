@@ -11,12 +11,12 @@ const chip = 'rounded-lg border border-border bg-bg-surface px-3 py-2 text-left 
 
 export default function LeafieMessageList({ messages, loading, onSuggestionSelect }: LeafieMessageListProps) {
   return <div className="space-y-4 py-5">
-    {messages.length === 0 && !loading && <div className="halloween-leafie-welcome px-1 pt-8">
+    {messages.length === 0 && !loading && <div className="christmas-leafie-welcome px-1 pt-8">
       <img src="/branding/liceria.png" alt="" className="mb-5 size-12 rounded-full ring-2 ring-brand-border-subtle" />
       <h4 className="max-w-64 text-2xl leading-8 text-fg-strong">Hôm nay bạn đang tìm bánh gì?</h4>
       <p className="mt-3 text-[13px] leading-6 text-fg-muted">Mình là Leafie, trợ lý AI của Leaf Creme.<br />Bạn cứ kể nhu cầu, mình sẽ giúp chọn bánh hoặc hộp quà.</p>
       <div className="mt-6 flex flex-col items-start gap-2">
-        {['Gợi ý bánh sinh nhật', 'Gợi ý bánh dưới 300.000đ', 'Bánh chocolate nào đang còn hàng?'].map(suggestion =>
+        {['Gợi ý bánh sinh nhật', 'Gợi ý bánh dưới 300.000đ', 'Bánh chocolate nào đang còn hàng?', 'Gợi ý bánh cho tiệc Giáng sinh'].map(suggestion =>
           <button key={suggestion} type="button" onClick={() => onSuggestionSelect(suggestion)} className={chip}>{suggestion}</button>)}
       </div>
     </div>}

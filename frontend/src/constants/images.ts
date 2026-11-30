@@ -81,10 +81,12 @@ export const FALLBACK_IMAGE = {
 
 // Gift box image mapping (can be updated to use local images)
 export const GIFT_BOX_IMAGES: Record<string, string> = {
+  petit_fours_box: '/seasonal/leaf-creme-square-gift-box.jpg',
+  christmas_cups: '/seasonal/leaf-creme-christmas-gift-box.jpg',
   birthday_delight: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=80',
   love_collection: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=80',
   thank_you_box: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=80',
-  holiday_special: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=80',
+  holiday_special: '/seasonal/leaf-creme-christmas-gift-box.jpg',
   self_care_box: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=80',
   premium_collection: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=80',
   mini_treats: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=80',

@@ -11,9 +11,9 @@ import { getProducts, type Product } from '../../services/productService'
 import Alert from '../ui/Alert'
 import Skeleton from '../ui/Skeleton'
 
-const HALLOWEEN_SKUS = ['HAL01', 'HAL02', 'HAL03', 'HAL04']
+const CHRISTMAS_SKUS = ['XMAS01', 'XMAS02', 'XMAS03', 'XMAS04']
 
-export default function HalloweenSpecials() {
+export default function ChristmasSpecials() {
   const [products, setProducts] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
@@ -26,7 +26,7 @@ export default function HalloweenSpecials() {
     getProducts({ dang_hoat_dong: true, limit: 200 })
       .then((rows) => {
         if (!active) return
-        setProducts(rows.filter((product) => product.dang_hoat_dong && HALLOWEEN_SKUS.includes(product.sku)).sort((a, b) => HALLOWEEN_SKUS.indexOf(a.sku) - HALLOWEEN_SKUS.indexOf(b.sku)))
+        setProducts(rows.filter((product) => product.dang_hoat_dong && CHRISTMAS_SKUS.includes(product.sku)).sort((a, b) => CHRISTMAS_SKUS.indexOf(a.sku) - CHRISTMAS_SKUS.indexOf(b.sku)))
       })
       .catch(() => { if (active) setError(true) })
       .finally(() => { if (active) setLoading(false) })
@@ -45,19 +45,19 @@ export default function HalloweenSpecials() {
   }))
 
   return (
-    <Section id="halloween-specials" tone="subtle">
+    <Section id="christmas-specials" tone="subtle">
       <Container>
         <SectionHeader
-          eyebrow="Mẻ bánh tháng Mười"
-          title="Vài món mới cho đêm Halloween"
-          description="Bánh làm từng mẻ nhỏ tại bếp với lớp kem phết tay tự nhiên, phục vụ giới hạn đến hết mùa lễ hội."
+          eyebrow="Mẻ bánh tháng Mười Hai"
+          title="Vài món mới cho đêm Giáng sinh"
+          description="Bánh làm từng mẻ nhỏ tại bếp với lớp kem phết tay tự nhiên, phục vụ giới hạn suốt mùa lễ hội cuối năm."
           align="left"
         />
-        {error && <Alert variant="danger" title="Chưa tải được bánh Halloween" action={<Button variant="outline" onClick={() => setAttempt((value) => value + 1)}>Thử lại</Button>}>Bạn thử tải lại để xem danh mục mới nhất nhé.</Alert>}
+        {error && <Alert variant="danger" title="Chưa tải được bánh Giáng sinh" action={<Button variant="outline" onClick={() => setAttempt((value) => value + 1)}>Thử lại</Button>}>Bạn thử tải lại để xem danh mục mới nhất nhé.</Alert>}
         {loading && <ProductGrid columns="four">{Array.from({ length: 4 }, (_, index) => <div key={index} className="space-y-3"><Skeleton className="aspect-[4/3]" /><Skeleton className="h-5 w-3/4" /><Skeleton className="h-4 w-full" /></div>)}</ProductGrid>}
         {!loading && !error && <ProductGrid columns="four">
           {cakes.map((cake) => (
-            <Card key={cake.id} interactive className="halloween-product-card group h-full p-0">
+            <Card key={cake.id} interactive className="christmas-product-card group h-full p-0">
               <CardMedia ratio="landscape" className="bg-bg-inset">
                 <img
                   src={cake.image}
@@ -97,3 +97,4 @@ export default function HalloweenSpecials() {
     </Section>
   )
 }
+

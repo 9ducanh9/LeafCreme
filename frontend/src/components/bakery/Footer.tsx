@@ -1,4 +1,4 @@
-import { Facebook, Instagram, MessageCircle, Twitter } from 'lucide-react'
+import { Facebook, Instagram, MessageCircle, Snowflake, Twitter } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Container from '../layout/container'
 
@@ -23,7 +23,7 @@ export default function Footer() {
         <nav aria-label="Chính sách và quyền riêng tư" className="flex flex-col items-start gap-3 pt-7 text-sm">{secondaryLinks.map((link) => <Link key={link.to} to={link.to} className="text-fg-muted transition-colors hover:text-brand-fg">{link.label}</Link>)}<Link to="/profile" className="inline-flex min-h-11 items-center rounded-md text-brand-fg focus-visible:ring-2 focus-visible:ring-focus md:hidden">Tài khoản</Link></nav>
         <div><h2 className="text-sm font-semibold uppercase tracking-caps text-fg-strong">Ghé thăm</h2><div className="mt-4 space-y-2 text-sm text-fg-muted"><p>123 Đường ABC, Quận 1, TP.HCM</p><p>Thứ 2 — Chủ nhật, 8:00 — 20:00</p><div className="flex gap-2 pt-2"><a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook" className="rounded-full p-2 hover:bg-bg-surface hover:text-brand-fg"><Facebook className="size-4" /></a><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="rounded-full p-2 hover:bg-bg-surface hover:text-brand-fg"><Instagram className="size-4" /></a><a href="https://zalo.me" target="_blank" rel="noreferrer" aria-label="Zalo" className="rounded-full p-2 hover:bg-bg-surface hover:text-brand-fg"><MessageCircle className="size-4" /></a><a href="https://x.com" target="_blank" rel="noreferrer" aria-label="X" className="rounded-full p-2 hover:bg-bg-surface hover:text-brand-fg"><Twitter className="size-4" /></a></div></div></div>
       </div>
-      <div className="mt-10 border-t border-border-subtle pt-6 text-sm text-fg-subtle"><p>© {new Date().getFullYear()} Leaf Creme. Làm bằng sự tử tế.</p></div>
+      <div className="mt-10 border-t border-border-subtle pt-6 text-sm text-fg-subtle"><p><Snowflake className="mr-1.5 inline size-3.5 text-brand-fg" aria-hidden="true" />© {new Date().getFullYear()} Leaf Creme. Chúc bạn một mùa Giáng sinh an lành và ngọt ngào.</p></div>
     </Container>
   </footer>
 }

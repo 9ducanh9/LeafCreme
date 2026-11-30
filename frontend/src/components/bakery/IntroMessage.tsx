@@ -9,7 +9,7 @@ export default function IntroMessage() {
         <div className="bakery-story" aria-labelledby="bakery-story-title">
           <div className="bakery-story-copy">
             <p className="bakery-story-label">
-              <span className="halloween-eyebrow-line" aria-hidden="true" />
+              <span className="christmas-eyebrow-line" aria-hidden="true" />
               <span>Câu chuyện Leaf Creme</span>
             </p>
             <h2 id="bakery-story-title">Một góc nhỏ,<br />thật nhiều ngọt ngào.</h2>
