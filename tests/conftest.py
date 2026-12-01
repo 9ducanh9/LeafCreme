@@ -17,7 +17,7 @@ import tempfile
 import pytest
 from alembic import command
 from alembic.config import Config
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import sessionmaker
 
@@ -141,3 +141,11 @@ def client(db_session):
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()
+
+
+@pytest.fixture()
+def empty_christmas_catalog(db_session):
+    """Isolate tests that make assertions about the entire product catalog."""
+    db_session.execute(
+        text("DELETE FROM sanpham WHERE sku IN ('XMAS01', 'XMAS02', 'XMAS03', 'XMAS04')")
+    )

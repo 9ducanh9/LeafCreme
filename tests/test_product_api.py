@@ -201,6 +201,7 @@ class TestUpdateAndDeleteBoundaries:
 
 
 class TestAdminVariantCatalog:
+    @pytest.mark.usefixtures("empty_christmas_catalog")
     def test_flat_endpoint_is_paginated_and_keeps_don_products(self, client, db_session, admin_token):
         from app.models import BienTheSanPham, SanPham
 
