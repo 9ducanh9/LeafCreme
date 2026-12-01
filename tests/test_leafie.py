@@ -54,6 +54,7 @@ def provider(monkeypatch):
     return create
 
 
+@pytest.mark.usefixtures("empty_christmas_catalog")
 def test_catalog_filters_inactive_and_expired_stock(db_session, client):
     p = SanPham(ten="Chocolate", sku="LEAFIE-TEST", gia_co_ban=Decimal("100000"))
     inactive = SanPham(ten="Hidden product", sku="LEAFIE-HIDDEN", gia_co_ban=1, dang_hoat_dong=False)
